@@ -38,8 +38,8 @@ sudo darwin-rebuild switch --flake .#kanjiro
 ## Raspberry Pi
 
 ```sh
-git -C ~/dotfiles pull --ff-only
-nixos-rebuild switch --flake ~/dotfiles#pi5 --sudo
+git -C ~/ws/dotfiles pull --ff-only
+nixos-rebuild switch --flake ~/ws/dotfiles#pi5 --sudo
 ```
 
 ## Secrets
