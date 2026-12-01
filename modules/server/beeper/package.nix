@@ -1,10 +1,13 @@
 {
   lib,
-  stdenvNoCC,
+  stdenv,
   fetchurl,
+  makeWrapper,
+  patchelf,
+  python3,
 }:
 
-stdenvNoCC.mkDerivation (finalAttrs: {
+stdenv.mkDerivation (finalAttrs: {
   pname = "beeper-cli";
   version = "0.6.4";
 
@@ -14,13 +17,46 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   sourceRoot = ".";
-  # the Bun executable carries the CLI payload after its ELF sections
+  nativeBuildInputs = [
+    makeWrapper
+    patchelf
+  ];
+  # stripping the Bun executable would discard its embedded application
   dontFixup = true;
 
   installPhase = ''
     runHook preInstall
-    install -Dm755 bin/beeper "$out/bin/beeper"
+    install -Dm755 bin/beeper "$out/libexec/beeper"
+    patchelf --set-interpreter "$(cat "$NIX_CC/nix-support/dynamic-linker")" "$out/libexec/beeper"
+
+    # unpack once so all agents use the same patched copy of the bundled CLI
+    export HOME="$TMPDIR/home"
+    export BEEPER_CLI_BINARY_CACHE_DIR="$out/lib/beeper"
+    mkdir -p "$HOME"
+    "$out/libexec/beeper" --version
+    cd "$BEEPER_CLI_BINARY_CACHE_DIR"/*/dist
+
+    # release 0.6.4 calls the old login and verification namespaces in its bundled SDK
+    substituteInPlace lib/setup-login.js \
+      --replace-fail 'client.app.login.' 'client.app.setup.'
+    for file in lib/app-state.js commands/verify/{approve,cancel,qr-confirm,qr-scan,sas,sas-confirm,start}.js; do
+      substituteInPlace "$file" --replace-fail 'client.app.verifications.' 'client.app.setup.verifications.'
+    done
+    for file in commands/verify/{recovery-key,reset-recovery-key}.js; do
+      substituteInPlace "$file" --replace-fail 'client.app.login.verification.' 'client.app.setup.'
+    done
+
+    makeWrapper "$out/libexec/beeper" "$out/bin/beeper" \
+      --set BEEPER_CLI_BINARY_CACHE_DIR "$BEEPER_CLI_BINARY_CACHE_DIR"
     runHook postInstall
+  '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ python3 ];
+  installCheckPhase = ''
+    runHook preInstallCheck
+    python3 ${./test-login.py} "$out/bin/beeper"
+    runHook postInstallCheck
   '';
 
   meta = {
