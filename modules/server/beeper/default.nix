@@ -20,6 +20,11 @@ in
     wantedBy = [ "multi-user.target" ];
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
+    # the server extracts its bundled runtime on the first start after an update
+    path = [
+      pkgs.gnutar
+      pkgs.gzip
+    ];
     environment = {
       HOME = dataDir;
       BEEPER_SERVER_DATA_DIR = dataDir;
@@ -45,6 +50,7 @@ in
     # the account and bridge databases must come from the same point in time
     stopUnits = [ "beeper-server.service" ];
     exclude = [
+      "${dataDir}/.cache"
       "${dataDir}/logs"
       "${dataDir}/sdk-tmp"
       "${dataDir}/*.log"
