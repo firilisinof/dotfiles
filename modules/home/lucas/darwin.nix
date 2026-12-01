@@ -18,6 +18,7 @@ in
 {
   imports = [
     ./default.nix
+    ./aerospace
     ./ghostty
     ./packages
     ./direnv

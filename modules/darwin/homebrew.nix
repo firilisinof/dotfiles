@@ -6,10 +6,12 @@
       upgrade = false;
       cleanup = "zap";
     };
+    taps = [ "nikitabobko/tap" ];
     brews = [
       "mas"
     ];
     casks = [
+      "nikitabobko/tap/aerospace"
       "antigravity"
       "beeper"
       "chatgpt"
