@@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
       substituteInPlace "$file" --replace-fail 'client.app.login.verification.' 'client.app.setup.'
     done
 
+    # a confirmed comparison can remain in availableActions until the peer catches up
+    patch -p1 < ${./verification.patch}
+
     makeWrapper "$out/libexec/beeper" "$out/bin/beeper" \
       --set BEEPER_CLI_BINARY_CACHE_DIR "$BEEPER_CLI_BINARY_CACHE_DIR"
     runHook postInstall

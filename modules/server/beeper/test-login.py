@@ -16,7 +16,7 @@ class BeeperSetupHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/v1/app/setup":
-            self.reply({"state": "ready"})
+            self.reply(self.server.session)
         elif self.path.startswith("/v1/accounts"):
             self.reply([])
         else:
@@ -38,6 +38,12 @@ class BeeperSetupHandler(BaseHTTPRequestHandler):
             "response": "test-code",
         }:
             self.reply({"matrix": {"accessToken": "fixture-token"}})
+        elif self.path == "/v1/app/setup/verifications/fixture/sas/confirm":
+            self.server.confirmations += 1
+            if self.server.confirmations == 1:
+                self.reply({"session": self.server.session})
+            else:
+                self.reply({"message": "verification already complete"}, 409)
         else:
             self.reply({}, 400)
 
@@ -46,6 +52,8 @@ with (
     ThreadingHTTPServer(("127.0.0.1", 0), BeeperSetupHandler) as server,
     tempfile.TemporaryDirectory() as home,
 ):
+    server.session = {"state": "ready"}
+    server.confirmations = 0
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}"
 
@@ -71,4 +79,10 @@ with (
     )
     assert login["readiness"]["state"] == "ready"
     assert beeper("auth", "status")["authenticated"]
+    server.session = {
+        "state": "needs-verification",
+        "verification": {"id": "fixture", "availableActions": ["sas.confirm"]},
+    }
+    beeper("verify", "--yes")
+    assert server.confirmations == 1
     server.shutdown()
