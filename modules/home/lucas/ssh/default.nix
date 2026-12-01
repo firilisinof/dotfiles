@@ -8,6 +8,11 @@
         HostKeyAlias = "pi5";
         User = "lucas";
       };
+      kanjiro = {
+        HostName = "itami-o-kanjiro.tail0a1230.ts.net";
+        HostKeyAlias = "kanjiro";
+        User = "lucas";
+      };
       SuperMaquina = {
         HostName = "143.107.45.126";
         Port = 2031;
