@@ -1,5 +1,33 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 
+let
+  grid = pkgs.writeShellScript "aerospace-grid" ''
+    set -euo pipefail
+    aerospace=/opt/homebrew/bin/aerospace
+
+    context=$("$aerospace" list-windows --focused --format '%{window-id} %{workspace}') || exit 0
+    read -r original workspace <<< "$context"
+    windows=$("$aerospace" list-windows --workspace "$workspace" --format '%{window-id} %{window-layout}')
+    tiled=()
+    while read -r id layout; do
+      case "$layout" in
+        *_tiles|*_accordion) tiled+=("$id") ;;
+      esac
+    done <<< "$windows"
+    if (( ''${#tiled[@]} != 4 )); then
+      /usr/bin/osascript -e 'display notification "Use a workspace with exactly four tiled windows." with title "AeroSpace"'
+      exit 0
+    fi
+
+    # start at the top of a single column, then join each adjacent pair into a row
+    up='focus --ignore-floating up'
+    "$aerospace" eval "test %{window-id} = $original && \
+      flatten-workspace-tree && layout --root v_tiles && \
+      focus --window-id ''${tiled[0]} && $up && $up && $up && \
+      join-with down && focus --ignore-floating down && join-with down && \
+      balance-sizes && focus --window-id $original"
+  '';
+in
 {
   xdg.configFile."aerospace/aerospace.toml" = {
     text = ''
@@ -26,6 +54,7 @@
       alt-shift-l = "move right"
       alt-slash = "layout tiles horizontal vertical"
       alt-comma = "layout accordion horizontal vertical"
+      alt-shift-g = "exec-and-forget ${grid}"
       alt-minus = "resize smart -50"
       alt-equal = "resize smart +50"
       alt-shift-enter = "fullscreen"
