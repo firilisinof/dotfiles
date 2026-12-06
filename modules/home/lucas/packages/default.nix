@@ -29,6 +29,7 @@
     }))
     pkgs.python314
     pkgs.ripgrep
+    pkgs.rom
     pkgs.rsync
     pkgs.rustup
     pkgs.typst
