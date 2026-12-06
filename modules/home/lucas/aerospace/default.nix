@@ -57,9 +57,8 @@ in
       alt-shift-g = "exec-and-forget ${grid}"
       alt-minus = "resize smart -50"
       alt-equal = "resize smart +50"
-      alt-shift-enter = "fullscreen"
+      alt-f = "fullscreen"
       alt-shift-space = "layout floating tiling"
-      alt-enter = "exec-and-forget /usr/bin/open -b com.mitchellh.ghostty"
       alt-tab = "workspace-back-and-forth"
       alt-shift-tab = "move-workspace-to-monitor --wrap-around next"
 
