@@ -22,5 +22,6 @@ For an individual to-do use `things find "$text"`. For a time-based request choo
 ## Change a task
 
 - Create a task with the user's consent. An explicit request to add it supplies consent. Use `things new "$title" --in "$project_id"` for an existing list. Ask before creating a project. An unanswered suggestion can remain a proposal in the wiki.
+- Keep the title short and the notes to one brief line, such as a deadline or a path to the wiki note or file that holds the details. Do not copy context, rationale or lists into a task. The wiki keeps them.
 - When you deliver the outcome an existing task asks for, use `things mark --done "$task_id"` and tell the user. Leave partially completed work open and explain what remains. Routine consultation authorizes no other edits.
 - Check `things --help` for views and exit codes, or `things project --help`, `things new --help` and `things mark --help` for arguments.
