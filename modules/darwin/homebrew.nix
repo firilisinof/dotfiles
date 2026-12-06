@@ -6,7 +6,10 @@
       upgrade = false;
       cleanup = "zap";
     };
-    taps = [ "nikitabobko/tap" ];
+    taps = [
+      "nikitabobko/tap"
+      "saffsanity/sill"
+    ];
     brews = [
       "mas"
     ];
@@ -31,12 +34,14 @@
       "obs"
       "obsidian"
       "osu"
+      "saffsanity/sill/sill"
       "steam"
       "tailscale-app"
       "visual-studio-code"
       "vlc"
       "zed"
       "zotero"
+      "rex-app"
     ];
     masApps = {
       Amphetamine = 937984704;
