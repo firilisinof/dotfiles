@@ -1,5 +1,3 @@
-{ options, ... }:
-
 let
   settings = {
     substituters = [
@@ -17,10 +15,5 @@ let
   };
 in
 {
-  # determinate owns nix.conf on darwin and includes nix.custom.conf
-  config =
-    if options ? determinateNix then
-      { determinateNix.customSettings = settings; }
-    else
-      { nix.settings = settings; };
+  nix.settings = settings;
 }

@@ -4,8 +4,13 @@ let
   user = config.system.primaryUser;
 in
 {
-  # the upstream completion package needs the omitted determinate-nixd inputs
-  determinateNix.shellCompletions.enable = false;
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    max-jobs = "auto";
+  };
 
   nixpkgs.config.allowUnfree = true;
   programs.zsh.enable = true;

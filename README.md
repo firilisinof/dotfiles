@@ -21,7 +21,7 @@ Each directory under `modules/<class>/` is one module. A service module declares
 
 ## Mac
 
-1. Install [Determinate Nix](https://docs.determinate.systems) and [Homebrew](https://brew.sh), and sign in to the Mac App Store.
+1. Install Nix with the [Nix installer](https://github.com/NixOS/nix-installer) and `--enable-flakes`, install [Homebrew](https://brew.sh), and sign in to the Mac App Store.
 2. Put the sops age key in `~/.config/sops/age/keys.txt`.
 3. Do the first activation:
 
@@ -42,6 +42,20 @@ git -C ~/ws/dotfiles pull --ff-only
 nixos-rebuild switch --flake ~/ws/dotfiles#pi5 --sudo
 ```
 
+## Colmena
+
+In `nix develop`, build a host over its SSH alias:
+
+```sh
+colmena apply build --on <host>
+```
+
+To switch, run this on the host:
+
+```sh
+colmena apply-local --sudo
+```
+
 ## Secrets
 
 ```sh
@@ -56,4 +70,4 @@ ssh-keyscan -t ed25519 <host> | ssh-to-age
 
 ## Development
 
-`nix develop`, or direnv, gives the shell with the secrets tools. Add new files to Git before a rebuild. Run `nix fmt` before a commit. CI runs the same check.
+`nix develop`, or direnv, gives the shell with Colmena and the secrets tools. Add new files to Git before a rebuild. Run `nix fmt` before a commit. CI runs the same check.
