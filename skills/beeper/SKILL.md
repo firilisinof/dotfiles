@@ -5,7 +5,7 @@ description: Read, search, and summarize chats or send and reply to messages thr
 
 # Beeper
 
-Run `beeper` on pi5 through the Pi5 shell connector or over SSH from the Mac (`ssh pi5`). The default target, `server`, uses the signed-in headless session. Use `beeper accounts list --read-only --json` to see which networks are connected.
+Run `beeper` in the current host's shell. On a Mac, use the local Beeper Desktop session. In a headless shell, use that host's configured Beeper target. If the target is unclear, inspect `beeper targets list --read-only --json` and pass `-t "$target"` to each command when the intended target differs from the default. Use `beeper accounts list --read-only --json` to see which networks are connected.
 
 ## Find and read a conversation
 
@@ -27,4 +27,4 @@ Send when the user explicitly asks for a message to go to a particular recipient
 beeper send text --to "$chat_id" --message "$text" --wait --json
 ```
 
-With `--wait`, the CLI waits for Beeper to resolve the pending send. If the command times out or the connection drops, check the chat for the outgoing message before retrying. If the outcome is still uncertain, report it and stop. For a sign-in or sync problem, run `beeper doctor -t server --read-only --json` and ask the user to complete any required login or device verification in their terminal.
+With `--wait`, the CLI waits for Beeper to resolve the pending send. If the command times out or the connection drops, check the chat for the outgoing message before retrying. If the outcome is still uncertain, report it and stop. For a sign-in or sync problem, run `beeper doctor --read-only --json` against the same target. Guide the user through any required sign-in or device verification on that host.

@@ -7,10 +7,12 @@
       cleanup = "zap";
     };
     taps = [
+      "beeper/tap"
       "nikitabobko/tap"
       "saffsanity/sill"
     ];
     brews = [
+      "beeper/tap/cli"
       "mas"
     ];
     casks = [
