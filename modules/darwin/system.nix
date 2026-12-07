@@ -16,6 +16,9 @@ in
   programs.zsh.enable = true;
 
   security.pam.services.sudo_local.watchIdAuth = true;
+  security.sudo.extraConfig = ''
+    ${user} ALL=(ALL:ALL) NOPASSWD: ALL
+  '';
 
   system.defaults = {
     finder = {
