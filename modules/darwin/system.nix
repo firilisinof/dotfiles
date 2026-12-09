@@ -120,7 +120,7 @@ in
       EnableTilingByEdgeDrag = false;
       EnableTopTilingByEdgeDrag = false;
       EnableTilingOptionAccelerator = false;
-      EnableTiledWindowMargins = true;
+      EnableTiledWindowMargins = false;
       StandardHideWidgets = true;
       StageManagerHideWidgets = true;
     };
