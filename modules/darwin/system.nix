@@ -117,10 +117,10 @@ in
       AppWindowGroupingBehavior = false;
       StandardHideDesktopIcons = true;
       HideDesktop = true;
-      EnableTilingByEdgeDrag = false;
-      EnableTopTilingByEdgeDrag = false;
-      EnableTilingOptionAccelerator = false;
-      EnableTiledWindowMargins = false;
+      EnableTilingByEdgeDrag = true;
+      EnableTopTilingByEdgeDrag = true;
+      EnableTilingOptionAccelerator = true;
+      EnableTiledWindowMargins = true;
       StandardHideWidgets = true;
       StageManagerHideWidgets = true;
     };
@@ -142,8 +142,8 @@ in
       askForPassword = true;
       askForPasswordDelay = 0;
     };
-    # AeroSpace manages workspaces across displays
-    spaces.spans-displays = true;
+    # window tiling requires separate Spaces for each display
+    spaces.spans-displays = false;
     universalaccess.reduceMotion = false;
   };
 
