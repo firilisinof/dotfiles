@@ -8,7 +8,6 @@
     };
     taps = [
       "beeper/tap"
-      "nikitabobko/tap"
       "saffsanity/sill"
     ];
     brews = [
@@ -16,7 +15,6 @@
       "mas"
     ];
     casks = [
-      "nikitabobko/tap/aerospace"
       "antigravity"
       "beeper"
       "chatgpt"
