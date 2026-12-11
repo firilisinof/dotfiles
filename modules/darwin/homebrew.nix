@@ -8,6 +8,7 @@
     };
     taps = [
       "beeper/tap"
+      "dr-kbadawi/ttntfs"
       "saffsanity/sill"
     ];
     brews = [
@@ -19,7 +20,9 @@
       "beeper"
       "chatgpt"
       "claude"
+      "codex"
       "discord"
+      "dr-kbadawi/ttntfs/ttntfs"
       "font-archivo"
       "font-roboto"
       "font-roboto-condensed"

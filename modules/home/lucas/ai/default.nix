@@ -29,7 +29,6 @@ in
   home.packages = [
     pkgs.antigravity-cli
     pkgs.claude-code
-    pkgs.codex
     pkgs.codex-login
   ];
 
