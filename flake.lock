@@ -110,11 +110,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796619730,
-        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
+        "lastModified": 1796710576,
+        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
+        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
         "type": "github"
       },
       "original": {
@@ -135,11 +135,11 @@
       },
       "locked": {
         "dir": "pkgs/mcp",
-        "lastModified": 1796625268,
-        "narHash": "sha256-rJjSR+IlZTXJEd5D1i4GxthCu7D28GUoFnmvWoxchsI=",
+        "lastModified": 1796776108,
+        "narHash": "sha256-wS3AUXcPMpq/9BS4fJx8E4pvsO9zXJgPDpdQUODSWug=",
         "owner": "stepbrobd",
         "repo": "inc",
-        "rev": "21ce6b8252d1f54fe1075646fa9cf4d0f39ed2e9",
+        "rev": "3f184797edba551a26c6724d218bb134d1da8823",
         "type": "github"
       },
       "original": {
@@ -199,11 +199,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796581518,
-        "narHash": "sha256-jDu9GsGt2W795SUcD2yZTTe+XbjMdUqBY9Cp1xrAYD0=",
+        "lastModified": 1796751134,
+        "narHash": "sha256-rLVOXHGWZZu3FnlERh/fMIKMLe0YFy6uf1ImnAj+VJQ=",
         "owner": "nvmd",
         "repo": "nixos-raspberrypi",
-        "rev": "18a3c345367561211dd0bd24d5d1217fe0493569",
+        "rev": "7f464df5bc596ef61b72e74e87a9dba343eb356b",
         "type": "github"
       },
       "original": {
@@ -349,11 +349,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796276933,
-        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
+        "lastModified": 1796678579,
+        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
         "type": "github"
       },
       "original": {
@@ -390,11 +390,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1796246268,
-        "narHash": "sha256-veL9jq29OQ9Cy907RKUbzufXhKnu4N7dW5F58hOZfIk=",
+        "lastModified": 1796685652,
+        "narHash": "sha256-vcsQSr5150pG43NDGX4Bqbf780TvXspvBvi+CM3VIyM=",
         "owner": "54yyyu",
         "repo": "zotero-mcp",
-        "rev": "c0193115e6023de267fa6ff22ba69aefb5c3ca5c",
+        "rev": "3f12ffe8aa0d46a0f83cf07de2b74dd36acbb14b",
         "type": "github"
       },
       "original": {
