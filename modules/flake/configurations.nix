@@ -48,9 +48,6 @@ let
         ../../hosts/kanjiro/configuration.nix
         {
           nixpkgs.overlays = [ overlay ];
-          home-manager.users.lucas.home.packages = [
-            inputs.zotero-mcp.packages.aarch64-darwin.default
-          ];
           home-manager.users.lucas.imports = with self.homeModules.lucas; [
             darwin
             ai
@@ -69,6 +66,9 @@ let
         nixpkgs.overlays = [ overlay ];
         home-manager.users.lucas.imports = [ self.homeModules.lucas.default ];
         home-manager.users.lucas.home.packages = [
+          (pkgs.callPackage ../server/agent-tools/zotero.nix {
+            inherit (inputs) zotero-mcp;
+          })
           pkgs.defuddle
           (pkgs.callPackage ../home/lucas/packages/knap.nix { })
         ];

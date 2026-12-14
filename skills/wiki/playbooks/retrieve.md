@@ -1,6 +1,8 @@
 # Retrieve
 
-Read the matching skill for the current request. On a shell-only client use `~/.local/share/agent-workflows/skills/<name>/SKILL.md`. Use `coding` for implementation, configuration, review or debugging, `plotting` for figures, and `writing` for drafting and editing. Use `things` for priorities, outstanding work and project next steps. Use `beeper` for reading or sending messages on connected chat networks. Use the official Gmail and Google Calendar MCPs for mailbox and scheduling requests. For a web page or a saved web reference, follow [Web pages](web.md). Open `orchestrate` only when the user asks for delegation.
+Read the matching skill for the current request. On a shell-only client use `~/.local/share/agent-workflows/skills/<name>/SKILL.md`. Use `coding` for implementation, configuration, review or debugging, `plotting` for figures, and `writing` for drafting and editing. Use `things` for priorities, outstanding work and project next steps. Use `beeper` for reading or sending messages on connected chat networks. For a web page or a saved web reference, follow [Web pages](web.md). Open `orchestrate` only when the user asks for delegation.
+
+Use Pi5 run for Google Workspace (`google`), GitHub (`github`), Zotero (`zotero`) and personal notes (`obsidian`), including from Mac clients. Read only the matching skill. Keep credentials and sign-in flows out of chat and logged commands. If access fails, report the affected service and account.
 
 For a known project read `projects/<slug>/<slug>.md`, its current rules and decisions in full, and its state note when present. To find a project, list homes whose filename matches the project directory and inspect their descriptions. Search supporting notes inside that project first. Search in English, preserve literal identifiers and broaden terms within scope before reporting an unsuccessful search. Read relevant notes in full. Use `notes/` for standalone subjects.
 
