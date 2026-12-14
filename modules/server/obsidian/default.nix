@@ -7,12 +7,17 @@
 
 let
   user = config.users.users.lucas;
-  vault = "${user.home}/vaults/personal";
+  vaults = "${user.home}/vaults";
+  vault = "${vaults}/personal";
   ob = lib.getExe pkgs.obsidian-headless;
 in
 {
   nixpkgs.config.allowUnfreePackages = [ "obsidian-headless" ];
-  systemd.tmpfiles.rules = [ "d ${vault} 0700 lucas ${user.group} -" ];
+  # implicit parent directories would belong to root inside the user home
+  systemd.tmpfiles.rules = [
+    "d ${vaults} 0700 lucas ${user.group} -"
+    "d ${vault} 0700 lucas ${user.group} -"
+  ];
   services.restic.backups.b2.paths = [ vault ];
 
   home-manager.users.lucas = {

@@ -8,6 +8,10 @@ if [[ ! -t 0 || ! -t 1 ]]; then
   echo "Run setup in an interactive terminal." >&2
   exit 1
 fi
+if ! command -v jq >/dev/null; then
+  echo "Setup requires jq. Check the Pi user profile before continuing." >&2
+  exit 1
+fi
 if [[ -e "$config" || -L "$config" ]]; then
   echo "Existing configuration at $config. Leaving it unchanged." >&2
   exit 1
