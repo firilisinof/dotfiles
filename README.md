@@ -15,6 +15,7 @@ Nix configuration for two hosts:
 | `modules/server/` | NixOS service modules, all applied to `pi5` |
 | `modules/home/lucas/` | Home Manager user modules |
 | `modules/flake/` | Module exports, host configurations, formatter, and development shell |
+| `windows/` | Shared agent workflows for Windows |
 | `secrets/` | One sops file for each host |
 
 Each directory under `modules/<class>/` is one module. A service module declares its own site, backup, monitors, and secrets.
@@ -41,6 +42,16 @@ sudo darwin-rebuild switch --flake .#kanjiro
 git -C ~/ws/dotfiles pull --ff-only
 nixos-rebuild switch --flake ~/ws/dotfiles#pi5 --sudo
 ```
+
+## Windows
+
+Install Git and Python 3.11 or later. Use a local NTFS checkout. Run this command in Windows PowerShell to install the skills, startup hooks and sign-in task.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\windows\install.ps1
+```
+
+Edit skills in `skills/`. Commit and push your changes. To update a clean checkout before the next sign-in, run the same command with `sync.ps1`.
 
 ## Colmena
 

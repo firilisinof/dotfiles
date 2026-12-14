@@ -1,11 +1,23 @@
 """Synchronize the vault and print the startup instructions for this session."""
 
 import argparse
-import fcntl
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
+
+
+def acquire(lock):
+    if os.name == "nt":
+        import msvcrt
+
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+    else:
+        import fcntl
+
+        fcntl.flock(lock, fcntl.LOCK_EX)
 
 
 def git(directory, *args):
@@ -34,18 +46,21 @@ def start(args):
         git(vault, "rev-parse", "--path-format=absolute", "--git-common-dir")
     )
     with (git_dir / "wiki-start.lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+        acquire(lock)
         subprocess.run(
-            ["git", "-C", vault, "pull", "--ff-only"], stdout=sys.stderr, check=True
+            ["git", "-C", vault, "pull", "--ff-only"],
+            stdout=sys.stderr,
+            check=True,
+            timeout=35,
         )
-        instructions = (vault / "README.md").read_text()
+        instructions = (vault / "README.md").read_text(encoding="utf-8")
         project = args.project or project_for(cwd.resolve(), vault.resolve())
         context = []
         if project and Path(project).name == project and project not in (".", ".."):
             home = vault / "projects" / project / f"{project}.md"
             if home.is_file():
                 context.append(f"Project home: {home}")
-                index = (vault / "plans/index.md").read_text()
+                index = (vault / "plans/index.md").read_text(encoding="utf-8")
                 section = (
                     index.partition(f"\n## {project}\n")[2].split("\n## ", 1)[0].strip()
                 )
@@ -68,5 +83,5 @@ if __name__ == "__main__":
     )
     try:
         start(parser.parse_args())
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         sys.exit(f"wiki-start failed: {error}")
