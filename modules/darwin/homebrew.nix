@@ -1,3 +1,5 @@
+{ config, ... }:
+
 {
   homebrew = {
     enable = true;
@@ -55,4 +57,10 @@
       "uBlock Origin Lite" = 6745342698;
     };
   };
+
+  # the cask installs the CLI and starts the daemon before postActivation
+  system.activationScripts.postActivation.text = ''
+    sudo -u ${config.system.primaryUser} -- /usr/local/bin/mullvad auto-connect set off
+    sudo -u ${config.system.primaryUser} -- /usr/local/bin/mullvad tunnel set quantum-resistant on
+  '';
 }
