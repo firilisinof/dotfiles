@@ -1,6 +1,16 @@
 { lib, pkgs, ... }:
 
 let
+  mainWorkspaces = lib.range 1 5;
+  secondaryWorkspaces = [
+    6
+    7
+    8
+    9
+    0
+  ];
+  workspaces = mainWorkspaces ++ secondaryWorkspaces;
+
   grid = pkgs.writeShellScript "aerospace-grid" ''
     set -euo pipefail
     aerospace=/opt/homebrew/bin/aerospace
@@ -32,8 +42,13 @@ in
   xdg.configFile."aerospace/aerospace.toml" = {
     text = ''
       config-version = 2
-      persistent-workspaces = ["0", "1", "2"]
+      experimental-native-tabs = true
+      persistent-workspaces = ${builtins.toJSON (map toString workspaces)}
       on-focused-monitor-changed = ["move-mouse monitor-lazy-center"]
+
+      [workspace-to-monitor-force-assignment]
+      ${lib.concatMapStringsSep "\n" (n: ''${toString n} = "main"'') mainWorkspaces}
+      ${lib.concatMapStringsSep "\n" (n: ''${toString n} = ["secondary", "main"]'') secondaryWorkspaces}
 
       [gaps]
       inner.horizontal = 6
@@ -44,14 +59,23 @@ in
       outer.bottom = 6
 
       [mode.main.binding]
-      alt-h = "focus left"
-      alt-j = "focus down"
-      alt-k = "focus up"
-      alt-l = "focus right"
-      alt-shift-h = "move left"
-      alt-shift-j = "move down"
-      alt-shift-k = "move up"
-      alt-shift-l = "move right"
+      alt-h = "focus --boundaries all-monitors-outer-frame left"
+      alt-j = "focus --boundaries all-monitors-outer-frame down"
+      alt-k = "focus --boundaries all-monitors-outer-frame up"
+      alt-l = "focus --boundaries all-monitors-outer-frame right"
+      alt-shift-h = "move --boundaries all-monitors-outer-frame left"
+      alt-shift-j = "move --boundaries all-monitors-outer-frame down"
+      alt-shift-k = "move --boundaries all-monitors-outer-frame up"
+      alt-shift-l = "move --boundaries all-monitors-outer-frame right"
+
+      alt-ctrl-h = "workspace --wrap-around prev"
+      alt-ctrl-l = "workspace --wrap-around next"
+      alt-ctrl-shift-h = "move-node-to-workspace --focus-follows-window --wrap-around prev"
+      alt-ctrl-shift-l = "move-node-to-workspace --focus-follows-window --wrap-around next"
+      alt-tab = "workspace-back-and-forth"
+      alt-m = "focus-monitor --wrap-around next"
+      alt-shift-m = "move-node-to-monitor --wrap-around next"
+
       alt-slash = "layout tiles horizontal vertical"
       alt-comma = "layout accordion horizontal vertical"
       alt-shift-g = "exec-and-forget ${grid}"
@@ -59,13 +83,14 @@ in
       alt-equal = "resize smart +50"
       alt-f = "fullscreen"
       alt-shift-space = "layout floating tiling"
-      alt-tab = "workspace-back-and-forth"
-      alt-shift-tab = "move-workspace-to-monitor --wrap-around next"
+      alt-shift-f = "layout floating"
+      alt-shift-t = "layout tiling"
+      alt-ctrl-f = "layout --for-next-detected-window floating"
 
       ${lib.concatMapStringsSep "\n" (n: ''
         alt-${toString n} = "workspace ${toString n}"
         alt-shift-${toString n} = "move-node-to-workspace ${toString n}"
-      '') (lib.range 0 9)}
+      '') workspaces}
 
       [[on-window-detected]]
       if = """test %{app-bundle-id} = com.apple.Safari || \

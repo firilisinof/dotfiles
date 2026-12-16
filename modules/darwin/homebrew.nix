@@ -37,7 +37,6 @@
       "obs"
       "obsidian"
       "osu"
-      "rectangle"
       "saffsanity/sill/sill"
       "steam"
       "tailscale-app"
@@ -46,7 +45,6 @@
       "zed"
       "zotero"
       "rex-app"
-      "space-rabbit"
     ];
     masApps = {
       Amphetamine = 937984704;

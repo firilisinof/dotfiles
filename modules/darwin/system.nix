@@ -120,7 +120,7 @@ in
       EnableTilingByEdgeDrag = false;
       EnableTopTilingByEdgeDrag = false;
       EnableTilingOptionAccelerator = false;
-      EnableTiledWindowMargins = true;
+      EnableTiledWindowMargins = !config.dotfiles.aerospace.enable;
       StandardHideWidgets = true;
       StageManagerHideWidgets = true;
     };
@@ -142,8 +142,8 @@ in
       askForPassword = true;
       askForPasswordDelay = 0;
     };
-    # window tiling requires separate Spaces for each display
-    spaces.spans-displays = false;
+    # let AeroSpace manage workspaces across displays
+    spaces.spans-displays = config.dotfiles.aerospace.enable;
     universalaccess.reduceMotion = false;
   };
 
