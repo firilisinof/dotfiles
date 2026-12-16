@@ -11,6 +11,20 @@ let
   ];
   workspaces = mainWorkspaces ++ secondaryWorkspaces;
 
+  # IDs from KeyboardSettings.appex, including reverse and slow variants
+  windowShortcuts = [
+    9 # active or next window
+    11 # floating window
+    27 # next window in the app
+    220 # previous window in the app
+    221 # previous window
+    222 # Stage Manager
+  ]
+  ++ lib.range 32 37 # Mission Control, App Exposé and Show Desktop
+  ++ lib.range 79 82 # previous and next Space
+  ++ lib.range 118 149 # desktops 1 through 16 on the number row and keypad
+  ++ lib.range 233 258; # minimize, zoom, resize, tile and arrange
+
   grid = pkgs.writeShellScript "aerospace-grid" ''
     set -euo pipefail
     aerospace=/opt/homebrew/bin/aerospace
@@ -128,6 +142,26 @@ in
       fi
     '';
   };
+
+  # preserve custom key combinations and unrelated shortcuts in the same dictionary
+  home.activation.disableWindowShortcuts = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run /usr/bin/osascript -l JavaScript <<'JS'
+    ObjC.import('Foundation')
+    const prefs = $.NSUserDefaults.alloc.initWithSuiteName('com.apple.symbolichotkeys')
+    const key = 'AppleSymbolicHotKeys'
+    const existing = prefs.dictionaryForKey(key)
+    const shortcuts = existing.isNil() ? $.NSMutableDictionary.alloc.init : existing.mutableCopy
+    for (const id of ${builtins.toJSON (map toString windowShortcuts)}) {
+      const current = shortcuts.objectForKey(id)
+      const entry = current.isNil() ? $.NSMutableDictionary.alloc.init : current.mutableCopy
+      entry.setObjectForKey($(false), 'enabled')
+      shortcuts.setObjectForKey(entry, id)
+    }
+    prefs.setObjectForKey(shortcuts, key)
+    if (!prefs.synchronize) throw new Error('Failed to save macOS window shortcuts')
+    JS
+    run /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
 
   launchd.agents.aerospace = {
     enable = true;

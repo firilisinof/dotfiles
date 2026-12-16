@@ -142,8 +142,8 @@ in
       askForPassword = true;
       askForPasswordDelay = 0;
     };
-    # let AeroSpace manage workspaces across displays
-    spaces.spans-displays = config.dotfiles.aerospace.enable;
+    # keep a menu bar on each display while AeroSpace assigns its own workspaces
+    spaces.spans-displays = false;
     universalaccess.reduceMotion = false;
   };
 
