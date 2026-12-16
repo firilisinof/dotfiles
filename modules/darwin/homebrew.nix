@@ -44,7 +44,6 @@
       "tailscale-app"
       "visual-studio-code"
       "vlc"
-      "zed"
       "zotero"
       "rex-app"
     ];

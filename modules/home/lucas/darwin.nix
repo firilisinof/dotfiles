@@ -23,6 +23,16 @@ in
     ./direnv
   ];
 
+  # more specific file types take precedence over the generic text and source handlers
+  home.activation.defaultTextEditor = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    # macOS assigns .nix a dynamic type derived from its extension
+    for type in public.text public.plain-text public.source-code dyn.ah62d4rv4ge8064p2 \
+      public.json public.yaml public.xml public.toml public.python-script \
+      public.shell-script public.bash-script public.zsh-script com.netscape.javascript-source; do
+      run ${pkgs.duti}/bin/duti -s com.microsoft.VSCode "$type" all
+    done
+  '';
+
   home.file.".local/share/java/jdk21".source = "${jdk}";
   home.packages = [
     (pkgs.writeShellScriptBin "obsidian" ''
