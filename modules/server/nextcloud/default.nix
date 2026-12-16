@@ -39,7 +39,23 @@ in
 
   services.nextcloud = {
     enable = true;
-    package = pkgs.nextcloud35;
+    package =
+      let
+        version = "35.0.4";
+      in
+      if lib.versionAtLeast pkgs.nextcloud35.version version then
+        pkgs.nextcloud35
+      else
+        pkgs.nextcloud35.overrideAttrs (old: {
+          inherit version;
+          src = pkgs.fetchurl {
+            url = "https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2";
+            hash = "sha256-USumGliqAz1Cwf5nJjfCbDgmt4aE4YJg8UR6VdPR1ew=";
+          };
+          meta = old.meta // {
+            changelog = "https://nextcloud.com/changelog/#${lib.replaceStrings [ "." ] [ "-" ] version}";
+          };
+        });
     hostName = hostname;
     home = "/srv/nextcloud";
     https = true;
