@@ -83,6 +83,29 @@
         "type": "github"
       }
     },
+    "finance": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797513774,
+        "narHash": "sha256-3vLzPLScxqBaYsuu8bskiOdi+ci40okNXCOW6Rbn3QY=",
+        "owner": "firilisinof",
+        "repo": "finance",
+        "rev": "145670f1dfa62ef32a4c55f8b7aee4f0d8a771c9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "firilisinof",
+        "repo": "finance",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -262,6 +285,7 @@
         "account-switch": "account-switch",
         "autopilot": "autopilot",
         "colmena": "colmena",
+        "finance": "finance",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "mcp": "mcp",

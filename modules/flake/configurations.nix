@@ -17,6 +17,7 @@ let
           'Run read-only commands without asking. Confirm before a command that changes the system, unless standing instructions already authorize it.'
       '';
     });
+    finance = inputs.finance.packages.${final.stdenv.hostPlatform.system}.default;
     wiki-check = inputs.wiki-check.packages.${final.stdenv.hostPlatform.system}.default;
     things = inputs.things.packages.${final.stdenv.hostPlatform.system}.default;
     # an input instead of a fetcher, so evaluation on another system needs no build

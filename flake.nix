@@ -35,6 +35,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
     };
+    finance = {
+      url = "github:firilisinof/finance";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.systems.follows = "systems";
+    };
     # the validator behind the wiki's pre-commit hook
     wiki-check = {
       url = "github:firilisinof/wiki-check";
