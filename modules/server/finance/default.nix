@@ -141,6 +141,8 @@ in
           ProtectHome = true;
           LoadCredential = importCredentials;
           ExecStart = "${executable} --config %d/import.toml sync";
+          # SQLite creates the database with 0644 before the umask. The ledger records matches.
+          ExecStartPost = "${pkgs.coreutils}/bin/chmod 0660 ${database}";
         };
       };
       systemd.services.finance-daily = {
