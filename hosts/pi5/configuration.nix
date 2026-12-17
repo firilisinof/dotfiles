@@ -67,6 +67,15 @@
   # the Claude Code SSH remote uploads a generic glibc build of the cli
   programs.nix-ld.enable = true;
 
+  services.finance = {
+    enable = true;
+    enableBanking = true;
+    pluggy = true;
+    notify = true;
+    apply = false;
+    schedule = "20:00 Europe/Paris";
+  };
+
   services.fstrim.enable = true;
   services.journald.settings.Journal.SystemMaxUse = "256M";
 
