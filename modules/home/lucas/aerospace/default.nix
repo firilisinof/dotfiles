@@ -113,10 +113,14 @@ in
       run = "move-node-to-workspace 1"
 
       [[on-window-detected]]
-      if = """test %{app-bundle-id} = com.openai.codex || \
-              test %{app-bundle-id} = com.anthropic.claudefordesktop || \
+      if = """test %{app-bundle-id} = com.superlogical.rex || \
               test %{app-bundle-id} = com.google.antigravity"""
       run = "move-node-to-workspace 2"
+
+      [[on-window-detected]]
+      if = """test %{app-bundle-id} = com.anthropic.claudefordesktop || \
+              test %{app-bundle-id} = com.openai.codex"""
+      run = "move-node-to-workspace 3"
 
       [[on-window-detected]]
       if = """test %{app-bundle-id} = com.apple.Music || \
