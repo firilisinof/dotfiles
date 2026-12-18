@@ -20,6 +20,30 @@ let
       exec ${executable} "$@"
     '';
   };
+  home = config.users.users.lucas.home;
+  codexHome = "${home}/.local/share/finance-codex";
+  agent = pkgs.writeShellApplication {
+    name = "finance-agent";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.finance
+      pkgs.codex
+    ];
+    text = ''
+      umask 077
+      export FINANCE_CONFIG="''${FINANCE_CONFIG:-${budget}}"
+      export FINANCE_CODEX_HOME=${lib.escapeShellArg codexHome}
+      exec ${pkgs.finance}/bin/finance-agent ${
+        lib.optionalString (cfg.contextFile != null) "--context ${lib.escapeShellArg cfg.contextFile}"
+      } "$@"
+    '';
+  };
+  review = pkgs.writeShellApplication {
+    name = "finance-review";
+    text = ''
+      exec ${lib.getExe pkgs.jq} -r '.date, .summary, (.question // empty)' ${directory}/latest.json
+    '';
+  };
   # only the import service receives banking credentials
   importCredentials = [
     "import.toml:${secrets."finance/import".path}"
@@ -41,6 +65,7 @@ let
     RestrictSUIDSGID = true;
     StandardOutput = "null";
   };
+  reviewer = if cfg.agent then lib.getExe agent else "${executable} --json daily";
   # keep amounts and raw output out of the system journal
   daily = pkgs.writeShellApplication {
     name = "finance-daily";
@@ -53,7 +78,8 @@ let
       result="$(mktemp ${directory}/.daily.XXXXXXXX)"
       trap 'rm -f "$result"' EXIT
       status=0
-      ${executable} --config "$CREDENTIALS_DIRECTORY/ledger.toml" --json daily ${lib.optionalString cfg.apply "--apply"} ${lib.optionalString cfg.notify "--notify"} >"$result" || status=$?
+      export FINANCE_CONFIG="$CREDENTIALS_DIRECTORY/ledger.toml"
+      ${reviewer} ${lib.optionalString cfg.apply "--apply"} ${lib.optionalString cfg.notify "--notify"} >"$result" || status=$?
       # exit 3 means the report is complete but Telegram delivery failed
       if (( status != 0 && status != 3 )); then
         exit "$status"
@@ -71,7 +97,12 @@ in
     pluggy = lib.mkEnableOption "Meu Pluggy credentials";
     apply = lib.mkEnableOption "verified writes to the budget";
     notify = lib.mkEnableOption "delivery to the existing Telegram chat";
-    agent = lib.mkEnableOption "read-only Codex review of daily counts";
+    agent = lib.mkEnableOption "Codex review of private budget proposals before execution";
+    contextFile = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = "Private operator guidance read at runtime by the Finance reviewer.";
+    };
     backup = lib.mkEnableOption "online backups after the first successful import";
     schedule = lib.mkOption {
       type = lib.types.str;
@@ -82,20 +113,31 @@ in
 
   config = lib.mkMerge [
     {
-      home-manager.users.lucas.home.packages = [ cli ] ++ lib.optional cfg.agent pkgs.codex;
+      home-manager.users.lucas.home.packages = [
+        cli
+      ]
+      ++ lib.optionals cfg.agent [
+        agent
+        review
+        pkgs.codex
+      ];
       users.groups.${user} = { };
       users.users.${user} = {
         isSystemUser = true;
         group = user;
       };
       users.users.lucas.extraGroups = [ user ];
-      systemd.tmpfiles.rules = [ "d ${directory} 2770 ${user} ${user} - -" ];
+      systemd.tmpfiles.rules = [
+        "d ${directory} 2770 ${user} ${user} - -"
+        "f ${database}.lock 0660 ${user} ${user} - -"
+      ];
       sops.secrets."finance/sheet-url".owner = "lucas";
       sops.secrets."finance/google-account" = { };
       sops.templates."finance-ledger.toml" = {
         owner = "lucas";
         content = ''
           database = "${database}"
+          ${lib.optionalString cfg.agent "require_agent = true"}
           ${lib.optionalString cfg.notify ''telegram_file = "telegram.json"''}
           ${lib.optionalString cfg.enable placeholder."finance/budget"}
           [sheets]
@@ -151,35 +193,18 @@ in
       };
       systemd.services.finance-daily = {
         description = "Reconcile the budget using the existing Google login";
-        unitConfig = lib.optionalAttrs cfg.agent { OnSuccess = "finance-review.service"; };
         serviceConfig = common // {
           # allow gog to persist OAuth refreshes under the existing login
-          ReadWritePaths = common.ReadWritePaths ++ [ "-${config.users.users.lucas.home}/.config/gogcli" ];
+          ReadWritePaths =
+            common.ReadWritePaths ++ [ "-${home}/.config/gogcli" ] ++ lib.optional cfg.agent codexHome;
           User = "lucas";
-          Environment = "HOME=${config.users.users.lucas.home}";
+          Environment = "HOME=${home}";
           LoadCredential = [
             "ledger.toml:${budget}"
           ]
           ++ lib.optional cfg.notify "telegram.json:${templates."finance-telegram.json".path}";
           ExecStart = lib.getExe daily;
         };
-      };
-      systemd.services.finance-review = lib.mkIf cfg.agent {
-        description = "Review Finance summary counts with Codex";
-        serviceConfig = {
-          Type = "oneshot";
-          User = "lucas";
-          UMask = "0077";
-          TimeoutStartSec = "5min";
-          WorkingDirectory = directory;
-          StandardOutput = "null";
-          StandardError = "null";
-        };
-        script = ''
-          set -eu
-          ${lib.getExe pkgs.jq} -r '"Explain the Finance result and whether manual review is needed. Use only these counts and no tools. " + ({date, applied, added, updated, reviews:(.review | length)} | tojson)' latest.json |
-            ${lib.getExe pkgs.codex} exec --ephemeral --sandbox read-only --skip-git-repo-check -o review.txt -
-        '';
       };
     })
   ];

@@ -71,6 +71,8 @@
     enable = true;
     enableBanking = true;
     pluggy = true;
+    agent = true;
+    contextFile = "/home/lucas/.local/share/finance/review.txt";
     notify = true;
     apply = false;
     schedule = "20:00 Europe/Paris";
