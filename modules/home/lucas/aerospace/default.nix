@@ -97,7 +97,6 @@ in
       alt-equal = "resize smart +50"
       alt-f = "fullscreen"
       alt-shift-space = "layout floating tiling"
-      alt-shift-f = "layout floating"
       alt-shift-t = "layout tiling"
       alt-ctrl-f = "layout --for-next-detected-window floating"
 
@@ -120,7 +119,12 @@ in
       if = """test %{app-bundle-id} = com.anthropic.claudefordesktop || \
               test %{app-bundle-id} = com.google.antigravity || \
               test %{app-bundle-id} = com.openai.codex"""
-      run = "move-node-to-workspace 3"
+      run = "move-node-to-workspace 8"
+
+      [[on-window-detected]]
+      if = """test %{app-bundle-id} = com.apple.iCal || \
+              test %{app-bundle-id} = com.apple.mail"""
+      run = "move-node-to-workspace 9"
 
       [[on-window-detected]]
       if = """test %{app-bundle-id} = com.apple.Music || \
