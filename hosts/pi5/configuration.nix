@@ -74,7 +74,7 @@
     agent = true;
     contextFile = "/home/lucas/.local/share/finance/review.txt";
     notify = true;
-    apply = false;
+    apply = true;
     schedule = "20:00 Europe/Paris";
   };
 
