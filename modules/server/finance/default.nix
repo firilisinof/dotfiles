@@ -50,11 +50,17 @@ let
     ];
     text = ''
       umask 077
-      result="$(mktemp)"
+      result="$(mktemp ${directory}/.daily.XXXXXXXX)"
       trap 'rm -f "$result"' EXIT
-      ${executable} --config "$CREDENTIALS_DIRECTORY/ledger.toml" --json daily ${lib.optionalString cfg.apply "--apply"} ${lib.optionalString cfg.notify "--notify"} >"$result"
-      jq -e 'has("summary") and has("review")' "$result" >/dev/null
-      install -m 0600 "$result" ${directory}/latest.json
+      status=0
+      ${executable} --config "$CREDENTIALS_DIRECTORY/ledger.toml" --json daily ${lib.optionalString cfg.apply "--apply"} ${lib.optionalString cfg.notify "--notify"} >"$result" || status=$?
+      # exit 3 means the report is complete but Telegram delivery failed
+      if (( status != 0 && status != 3 )); then
+        exit "$status"
+      fi
+      jq -e '(.summary | type == "string") and (.review | type == "array") and (.applied | type == "boolean")' "$result" >/dev/null
+      mv -fT "$result" ${directory}/latest.json
+      exit "$status"
     '';
   };
 in
@@ -141,8 +147,6 @@ in
           ProtectHome = true;
           LoadCredential = importCredentials;
           ExecStart = "${executable} --config %d/import.toml sync";
-          # SQLite creates the database with 0644 before the umask. The ledger records matches.
-          ExecStartPost = "${pkgs.coreutils}/bin/chmod 0660 ${database}";
         };
       };
       systemd.services.finance-daily = {

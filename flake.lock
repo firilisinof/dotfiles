@@ -93,11 +93,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797539427,
-        "narHash": "sha256-vj6gdahKsU+8xcEn5iQnnYJWLp1mAHIeCH7D4Jn2H9Q=",
+        "lastModified": 1797588390,
+        "narHash": "sha256-3Sh6lorgclLfqxZvKbHobRo3a1lnKbXB1QbnJMk4PzE=",
         "owner": "firilisinof",
         "repo": "finance",
-        "rev": "e66ee8773abaf4867719a5f88682f4b262ed423c",
+        "rev": "a80c6c8b13439ffb28844310c1db62652b64760d",
         "type": "github"
       },
       "original": {
