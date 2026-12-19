@@ -20,6 +20,12 @@ let
   secret = "kanidm/mcp-secret";
   scope = "mcp:shell";
 
+  # other MCP servers behind the same login, each with its own scope and hostname
+  services = [
+    "zotero"
+    "beeper"
+  ];
+
   redirects = [
     "https://claude.ai/api/mcp/auth_callback"
     # shown in the OAuth settings of the ChatGPT connector, and the same in both accounts
@@ -27,7 +33,12 @@ let
   ];
 in
 {
-  dotfiles.tunnel.ingress.${host} = "unix:${socket}";
+  dotfiles.tunnel.ingress = {
+    ${host} = "unix:${socket}";
+  }
+  // lib.listToAttrs (
+    map (name: lib.nameValuePair "${name}-mcp.${domain}" "unix:${socketDir}/${name}.sock") services
+  );
   dotfiles.tunnel.groups = [ "mcp" ];
 
   users.groups.mcp = { };
@@ -54,7 +65,8 @@ in
       scopeMaps."mcp.users" = [
         "openid"
         scope
-      ];
+      ]
+      ++ map (name: "mcp:${name}") services;
     };
   };
 
@@ -68,29 +80,50 @@ in
       Install.WantedBy = [ "sockets.target" ];
     };
 
-    systemd.user.services.mcp = {
-      Unit = {
-        Description = "Authenticated MCP shell";
-        Requires = [ "mcp.socket" ];
-        After = [ "mcp.socket" ];
-      };
-      Service = {
-        ExecStart = lib.getExe pkgs.mcp;
-        Environment = lib.mapAttrsToList (n: v: "${n}=${v}") {
-          MCP_ISSUER = "${issuerOrigin}/oauth2/openid/${client}";
-          MCP_AUDIENCE = client;
-          MCP_RESOURCE = "https://${host}/mcp";
-          MCP_RESOURCE_METADATA_URL = "https://${host}/.well-known/oauth-protected-resource/mcp";
-          MCP_REQUIRED_SCOPE = scope;
-          MCP_AUDIT_LOG = "%S/mcp/audit.log";
-          PATH = "/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin";
+    systemd.user.services = {
+      mcp = {
+        Unit = {
+          Description = "Authenticated MCP shell";
+          Requires = [ "mcp.socket" ];
+          After = [ "mcp.socket" ];
         };
-        # the keys come from Kanidm through the tunnel, which may start later
-        Restart = "on-failure";
-        RestartSec = 5;
-        StateDirectory = "mcp";
+        Service = {
+          ExecStart = lib.getExe pkgs.mcp;
+          Environment = lib.mapAttrsToList (n: v: "${n}=${v}") {
+            MCP_ISSUER = "${issuerOrigin}/oauth2/openid/${client}";
+            MCP_AUDIENCE = client;
+            MCP_RESOURCE = "https://${host}/mcp";
+            MCP_RESOURCE_METADATA_URL = "https://${host}/.well-known/oauth-protected-resource/mcp";
+            MCP_REQUIRED_SCOPE = scope;
+            MCP_AUDIT_LOG = "%S/mcp/audit.log";
+            PATH = "/etc/profiles/per-user/${user}/bin:/run/current-system/sw/bin";
+          };
+          # the keys come from Kanidm through the tunnel, which may start later
+          Restart = "on-failure";
+          RestartSec = 5;
+          StateDirectory = "mcp";
+        };
+        Install.WantedBy = [ "default.target" ];
       };
-      Install.WantedBy = [ "default.target" ];
-    };
+    }
+    // lib.listToAttrs (
+      map (
+        name:
+        lib.nameValuePair "mcp-${name}" {
+          Unit.Description = "Authenticated ${name} MCP";
+          Service = {
+            ExecStart = "${pkgs.zotero-cli.python}/bin/python ${./serve.py} ${name} ${socketDir}/${name}.sock";
+            Environment = lib.mapAttrsToList (n: v: "${n}=${v}") {
+              MCP_ISSUER = "${issuerOrigin}/oauth2/openid/${client}";
+              MCP_AUDIENCE = client;
+              MCP_URL = "https://${name}-mcp.${domain}";
+            };
+            Restart = "on-failure";
+            RestartSec = 5;
+          };
+          Install.WantedBy = [ "default.target" ];
+        }
+      ) services
+    );
   };
 }

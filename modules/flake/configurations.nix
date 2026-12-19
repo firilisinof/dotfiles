@@ -18,6 +18,7 @@ let
       '';
     });
     finance = inputs.finance.packages.${final.stdenv.hostPlatform.system}.default;
+    zotero-cli = final.callPackage ../server/agent-tools/zotero.nix { inherit (inputs) zotero-mcp; };
     things = inputs.things.packages.${final.stdenv.hostPlatform.system}.default;
     # an input instead of a fetcher, so evaluation on another system needs no build
     codex-login = final.callPackage (inputs.account-switch + "/package.nix") { };
@@ -66,9 +67,7 @@ let
         nixpkgs.overlays = [ overlay ];
         home-manager.users.lucas.imports = [ self.homeModules.lucas.default ];
         home-manager.users.lucas.home.packages = [
-          (pkgs.callPackage ../server/agent-tools/zotero.nix {
-            inherit (inputs) zotero-mcp;
-          })
+          pkgs.zotero-cli
           pkgs.defuddle
           (pkgs.callPackage ../home/lucas/packages/knap.nix { })
         ];
