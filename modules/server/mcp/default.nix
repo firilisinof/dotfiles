@@ -28,8 +28,9 @@ let
 
   redirects = [
     "https://claude.ai/api/mcp/auth_callback"
-    # shown in the OAuth settings of the ChatGPT connector, and the same in both accounts
-    "https://chatgpt.com/connector/oauth/v3CDh6TwL2Vi"
+    # shown in the OAuth settings of each ChatGPT connector
+    "https://chatgpt.com/connector/oauth/v3CDh6TwL2Vi" # shell, the same in both accounts
+    "https://chatgpt.com/connector/oauth/IA4D7By2IvVn" # zotero
   ];
 in
 {
