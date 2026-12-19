@@ -12,36 +12,21 @@ let
   database = "${directory}/book.sqlite";
   executable = lib.getExe pkgs.finance;
   budget = templates."finance-ledger.toml".path;
+  home = config.users.users.lucas.home;
+  codexHome = "${home}/.local/share/finance-codex";
   cli = pkgs.writeShellApplication {
     name = "finance";
+    runtimeInputs = lib.optional cfg.agent pkgs.codex;
     text = ''
       umask 007
       export FINANCE_CONFIG="''${FINANCE_CONFIG:-${budget}}"
+      ${lib.optionalString cfg.agent ''
+        export FINANCE_CODEX_HOME=${lib.escapeShellArg codexHome}
+        ${lib.optionalString (
+          cfg.contextFile != null
+        ) "export FINANCE_AGENT_CONTEXT=${lib.escapeShellArg cfg.contextFile}"}
+      ''}
       exec ${executable} "$@"
-    '';
-  };
-  home = config.users.users.lucas.home;
-  codexHome = "${home}/.local/share/finance-codex";
-  agent = pkgs.writeShellApplication {
-    name = "finance-agent";
-    runtimeInputs = [
-      pkgs.coreutils
-      pkgs.finance
-      pkgs.codex
-    ];
-    text = ''
-      umask 077
-      export FINANCE_CONFIG="''${FINANCE_CONFIG:-${budget}}"
-      export FINANCE_CODEX_HOME=${lib.escapeShellArg codexHome}
-      exec ${pkgs.finance}/bin/finance-agent ${
-        lib.optionalString (cfg.contextFile != null) "--context ${lib.escapeShellArg cfg.contextFile}"
-      } "$@"
-    '';
-  };
-  review = pkgs.writeShellApplication {
-    name = "finance-review";
-    text = ''
-      exec ${lib.getExe pkgs.jq} -r '.date, .summary, (.question // empty)' ${directory}/latest.json
     '';
   };
   # only the import service receives banking credentials
@@ -65,7 +50,7 @@ let
     RestrictSUIDSGID = true;
     StandardOutput = "null";
   };
-  reviewer = if cfg.agent then lib.getExe agent else "${executable} --json daily";
+  reviewer = if cfg.agent then "${lib.getExe cli} agent --json" else "${executable} daily --json";
   # keep amounts and raw output out of the system journal
   daily = pkgs.writeShellApplication {
     name = "finance-daily";
@@ -92,7 +77,7 @@ let
 in
 {
   options.services.finance = {
-    enable = lib.mkEnableOption "scheduled Finance imports and budget previews";
+    enable = lib.mkEnableOption "scheduled Finance imports and budget reviews";
     enableBanking = lib.mkEnableOption "Enable Banking signing credentials";
     pluggy = lib.mkEnableOption "Meu Pluggy credentials";
     apply = lib.mkEnableOption "verified writes to the budget";
@@ -113,14 +98,7 @@ in
 
   config = lib.mkMerge [
     {
-      home-manager.users.lucas.home.packages = [
-        cli
-      ]
-      ++ lib.optionals cfg.agent [
-        agent
-        review
-        pkgs.codex
-      ];
+      home-manager.users.lucas.home.packages = [ cli ] ++ lib.optional cfg.agent pkgs.codex;
       users.groups.${user} = { };
       users.users.${user} = {
         isSystemUser = true;
