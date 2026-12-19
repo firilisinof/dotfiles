@@ -31,6 +31,7 @@ let
     # shown in the OAuth settings of each ChatGPT connector
     "https://chatgpt.com/connector/oauth/v3CDh6TwL2Vi" # shell, the same in both accounts
     "https://chatgpt.com/connector/oauth/IA4D7By2IvVn" # zotero
+    "https://chatgpt.com/connector/oauth/X9MteI_nUkV3" # beeper
   ];
 in
 {
