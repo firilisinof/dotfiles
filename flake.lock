@@ -297,7 +297,6 @@
         "systems": "systems",
         "things": "things",
         "treefmt-nix": "treefmt-nix",
-        "wiki-check": "wiki-check",
         "zotero-mcp": "zotero-mcp"
       }
     },
@@ -380,29 +379,6 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "wiki-check": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": [
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795381223,
-        "narHash": "sha256-CCdugUuqn4vC0kb4TPwAN5e/jZnHQteo6mr7rGvY0EY=",
-        "owner": "firilisinof",
-        "repo": "wiki-check",
-        "rev": "958007a1999d1c4cb61da361bdd5f050d9000075",
-        "type": "github"
-      },
-      "original": {
-        "owner": "firilisinof",
-        "repo": "wiki-check",
         "type": "github"
       }
     },

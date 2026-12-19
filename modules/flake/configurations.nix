@@ -9,7 +9,7 @@ let
   # packages from flakes outside nixpkgs, for every host
   overlay = final: _: {
     # the server instructions asked for confirmation before every command,
-    # including the wiki reads that Claude and ChatGPT make through it
+    # including the reads that Claude and ChatGPT make through it
     mcp = inputs.mcp.packages.${final.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
       postPatch = (old.postPatch or "") + ''
         substituteInPlace src/prompts.rs --replace-fail \
@@ -18,7 +18,6 @@ let
       '';
     });
     finance = inputs.finance.packages.${final.stdenv.hostPlatform.system}.default;
-    wiki-check = inputs.wiki-check.packages.${final.stdenv.hostPlatform.system}.default;
     things = inputs.things.packages.${final.stdenv.hostPlatform.system}.default;
     # an input instead of a fetcher, so evaluation on another system needs no build
     codex-login = final.callPackage (inputs.account-switch + "/package.nix") { };

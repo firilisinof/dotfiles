@@ -1,1 +1,0 @@
-At the start of every chat, follow the private wiki instructions delivered with `Wiki startup complete`. If that output is absent or the hook reports a failure, run `~/.local/share/agent-workflows/wiki-start` and follow its output before other work. If synchronization or reading fails, stop and ask the user.

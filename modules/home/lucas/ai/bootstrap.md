@@ -1,0 +1,1 @@
+The user's global context is a Markdown wiki at `~/ws/megabrain`. Before your first action, run `git -C ~/ws/megabrain pull --ff-only`, then read `prompt.md` in that directory and follow it. If the pull fails, say so and continue with the local copy. If the directory is missing, stop and ask.

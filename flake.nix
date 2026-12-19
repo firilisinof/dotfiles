@@ -40,12 +40,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
     };
-    # the validator behind the wiki's pre-commit hook
-    wiki-check = {
-      url = "github:firilisinof/wiki-check";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-    };
     things = {
       url = "github:stepbrobd/things";
       inputs.nixpkgs.follows = "nixpkgs";
