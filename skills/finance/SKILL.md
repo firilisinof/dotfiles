@@ -1,6 +1,6 @@
 ---
 name: finance
-description: Use Finance on pi5 for personal bank imports, reconciliation, cash flow forecasts, daily reports and recording cash purchases by request, including “log my cash expense” and “registre meu gasto em dinheiro”.
+description: Use Finance on pi5 for personal bank imports, reconciliation, cash flow forecasts, daily reports and recording cash purchases by request, including “log my cash expense”.
 ---
 
 # Finance
@@ -11,7 +11,7 @@ If the Pi5 run session predates membership in the finance group, `finance status
 
 ## Record a cash purchase
 
-When the user asks to log cash spending, handle the entry for them. Accept ordinary language in English or Portuguese. Only an explicit user request authorizes an entry. Never infer one from bank data, a receipt alone, an example, or a request for instructions.
+When the user asks to log cash spending, handle the entry for them. Use English for ledger descriptions and questions. Keep proper names intact. Only an explicit user request authorizes an entry. Never infer one from bank data, a receipt alone, an example, or a request for instructions.
 
 1. Extract the purchase date, currency, amount and a short description. Resolve relative dates on pi5. Use today's date for an undated current purchase. Use the configured cash currency when unambiguous. Ask only for missing or ambiguous details. Never convert currencies or treat a card payment or ATM withdrawal as cash spending.
 2. Encode the amount as positive integer cents using exact decimal arithmetic. Send one JSON object on standard input to `finance execute --cash --json`. Use a JSON serializer and a quoted heredoc with a unique delimiter. Keep descriptions out of shell syntax. Omit the cash label, which Finance adds. This example previews a fictional purchase.
@@ -26,6 +26,8 @@ When the user asks to log cash spending, handle the entry for them. Accept ordin
 4. Confirm the date, description, amount and remaining cash from `cash_after` only after verifying `applied`. If a write is uncertain, inspect `finance recover --json` and the destination before any retry. Report unresolved differences to the user.
 
 ## Bank activity and reports
+
+Use English month names, types (`Income`, `Expense`) and statuses (`Confirmed`, `Estimated`). Keep original bank evidence unchanged.
 
 - Use `finance review` for the latest saved report and any question. Check its date. Run `finance agent --json` for a fresh preview after today's import. It sends private evidence to the dedicated reviewer. Use `--apply` only for authorized changes and `--notify` only for authorized delivery.
 - Check balances, transactions and bills with `finance balances`, `finance transactions --since YYYY-MM-DD` and `finance bills --open`. Use `--json` and select only fields needed. Amounts are signed minor units. Never add a credit limit to cash.
