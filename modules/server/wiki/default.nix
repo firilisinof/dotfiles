@@ -18,6 +18,10 @@ in
 
   home-manager.users.lucas = {
     imports = [ ../../home/lucas/ai/wiki.nix ];
-    home.packages = [ pkgs.ripgrep ];
+    home.packages = [
+      # runs Git hooks written in Python
+      pkgs.python3
+      pkgs.ripgrep
+    ];
   };
 }
