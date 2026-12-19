@@ -40,12 +40,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.systems.follows = "systems";
     };
-    things = {
-      url = "github:stepbrobd/things";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.systems.follows = "systems";
-      inputs.parts.follows = "flake-parts";
-    };
     # the Codex account switcher has no flake, only a package.nix
     account-switch = {
       url = "github:firilisinof/account-switch";

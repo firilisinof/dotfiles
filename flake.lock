@@ -68,21 +68,6 @@
         "type": "github"
       }
     },
-    "crane": {
-      "locked": {
-        "lastModified": 1793836618,
-        "narHash": "sha256-TREenflwEjxOSq292FYwbc3kEm7TDRtXCZRNWEdjBmg=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "79fd63528501446749c09f08cad486a58c7d173e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
     "finance": {
       "inputs": {
         "nixpkgs": [
@@ -295,7 +280,6 @@
         "nixpkgs": "nixpkgs_2",
         "sops-nix": "sops-nix",
         "systems": "systems",
-        "things": "things",
         "treefmt-nix": "treefmt-nix",
         "zotero-mcp": "zotero-mcp"
       }
@@ -332,33 +316,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "triplet",
-        "type": "github"
-      }
-    },
-    "things": {
-      "inputs": {
-        "crane": "crane",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "parts": [
-          "flake-parts"
-        ],
-        "systems": [
-          "systems"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794519109,
-        "narHash": "sha256-jF//xEyW2xk7VU4VgjoVTQgu22JKGWzkv8M+8NU5pms=",
-        "owner": "stepbrobd",
-        "repo": "things",
-        "rev": "8993cd37dd4f1c6b4f3338305ebfa663a77905f7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "stepbrobd",
-        "repo": "things",
         "type": "github"
       }
     },

@@ -19,7 +19,6 @@ let
     });
     finance = inputs.finance.packages.${final.stdenv.hostPlatform.system}.default;
     zotero-cli = final.callPackage ../server/agent-tools/zotero.nix { inherit (inputs) zotero-mcp; };
-    things = inputs.things.packages.${final.stdenv.hostPlatform.system}.default;
     # an input instead of a fetcher, so evaluation on another system needs no build
     codex-login = final.callPackage (inputs.account-switch + "/package.nix") { };
   };

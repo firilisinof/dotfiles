@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -40,7 +39,6 @@ in
       (lib.mkOrder 500 pathSetup)
       (lib.mkOrder 1000 ''
         bindkey '^W' backward-kill-word
-        source <(${pkgs.things}/bin/things completions zsh)
       '')
     ];
   };
