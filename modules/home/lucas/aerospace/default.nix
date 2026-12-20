@@ -112,7 +112,7 @@ in
       run = "move-node-to-workspace 1"
 
       [[on-window-detected]]
-      if = "test %{app-bundle-id} = com.superlogical.rex"
+      if = "test %{app-bundle-id} = com.mitchellh.ghostty"
       run = "move-node-to-workspace 2"
 
       [[on-window-detected]]

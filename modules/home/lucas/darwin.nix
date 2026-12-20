@@ -33,6 +33,11 @@ in
     done
   '';
 
+  home.activation.defaultTerminal = lib.hm.dag.entryAfter [ "copyApps" ] ''
+    run ${pkgs.duti}/bin/duti -s com.mitchellh.ghostty public.unix-executable all
+    run ${pkgs.duti}/bin/duti -s com.mitchellh.ghostty com.apple.terminal.shell-script all
+  '';
+
   home.file.".local/share/java/jdk21".source = "${jdk}";
   home.packages = [
     (pkgs.writeShellScriptBin "obsidian" ''

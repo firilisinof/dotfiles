@@ -45,7 +45,6 @@
       "visual-studio-code"
       "vlc"
       "zotero"
-      "rex-app"
       "todoist-app"
     ];
     masApps = {
