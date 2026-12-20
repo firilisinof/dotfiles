@@ -46,6 +46,7 @@
       "vlc"
       "zotero"
       "rex-app"
+      "todoist-app"
     ];
     masApps = {
       Amphetamine = 937984704;
