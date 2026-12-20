@@ -65,18 +65,25 @@ let
       status=0
       export FINANCE_CONFIG="$CREDENTIALS_DIRECTORY/ledger.toml"
       ${reviewer} ${lib.optionalString cfg.apply "--apply"} ${lib.optionalString cfg.notify "--notify"} >"$result" || status=$?
-      summary="$(mktemp "$STATE_DIRECTORY/.month.XXXXXXXX")"
-      trap 'rm -f "$result" "$summary"' EXIT
-      # keep only this month's totals, never accounts or transactions
+      summary=""
+      trap 'rm -f "$result" ''${summary:+"$summary"}' EXIT
+      # keep only this month's totals, never accounts or transactions. a failed
+      # write leaves the old file and its old run_date, and keeps the exit status
       write_summary() {
-        RUN_DATE="$(date -I)" jq "$@" >"$summary"
-        mv -fT "$summary" "$STATE_DIRECTORY/month.json"
+        summary="$(mktemp "$STATE_DIRECTORY/.month.XXXXXXXX")" &&
+          RUN_DATE="$(date -I)" jq "$@" >"$summary" &&
+          mv -fT "$summary" "$STATE_DIRECTORY/month.json" ||
+          echo "finance-daily: month summary not written" >&2
       }
       # exit 3 means the report is complete but Telegram delivery failed
-      if (( status != 0 && status != 3 )) ||
-        ! jq -e '(.summary | type == "string") and (.review | type == "array") and (.applied | type == "boolean")' "$result" >/dev/null; then
-        write_summary -n '{run_date: env.RUN_DATE, status: "failed", report_date: null, month: null}'
-        exit $(( status == 0 ? 1 : status ))
+      failed='{run_date: env.RUN_DATE, status: "failed", report_date: null, month: null}'
+      if (( status != 0 && status != 3 )); then
+        write_summary -n "$failed"
+        exit "$status"
+      fi
+      if ! jq -e '(.summary | type == "string") and (.review | type == "array") and (.applied | type == "boolean")' "$result" >/dev/null; then
+        write_summary -n "$failed"
+        exit 1
       fi
       mv -fT "$result" ${directory}/latest.json
       write_summary '{
