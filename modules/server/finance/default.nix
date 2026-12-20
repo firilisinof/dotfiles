@@ -65,42 +65,12 @@ let
       status=0
       export FINANCE_CONFIG="$CREDENTIALS_DIRECTORY/ledger.toml"
       ${reviewer} ${lib.optionalString cfg.apply "--apply"} ${lib.optionalString cfg.notify "--notify"} >"$result" || status=$?
-      summary=""
-      trap 'rm -f "$result" ''${summary:+"$summary"}' EXIT
-      # keep only this month's totals, never accounts or transactions. a failed
-      # write leaves the old file and its old run_date, and keeps the exit status
-      write_summary() {
-        summary="$(mktemp "$STATE_DIRECTORY/.month.XXXXXXXX")" &&
-          RUN_DATE="$(date -I)" jq "$@" >"$summary" &&
-          mv -fT "$summary" "$STATE_DIRECTORY/month.json" ||
-          echo "finance-daily: month summary not written" >&2
-      }
       # exit 3 means the report is complete but Telegram delivery failed
-      failed='{run_date: env.RUN_DATE, status: "failed", report_date: null, month: null}'
       if (( status != 0 && status != 3 )); then
-        write_summary -n "$failed"
         exit "$status"
       fi
-      if ! jq -e '(.summary | type == "string") and (.review | type == "array") and (.applied | type == "boolean")' "$result" >/dev/null; then
-        write_summary -n "$failed"
-        exit 1
-      fi
+      jq -e '(.summary | type == "string") and (.review | type == "array") and (.applied | type == "boolean")' "$result" >/dev/null
       mv -fT "$result" ${directory}/latest.json
-      write_summary '{
-        run_date: env.RUN_DATE,
-        status: (if .month then "ok" else "needs_review" end),
-        report_date: .date,
-        month: (.month | if . then {
-          until,
-          currencies: [.balances[] | {
-            currency,
-            left_cents: .current,
-            spendable_cents: .spendable,
-            expected_income_cents: .expected_income,
-            expected_expenses_cents: .expected_expenses
-          }]
-        } else null end)
-      }' ${directory}/latest.json
       exit "$status"
     '';
   };
@@ -207,9 +177,6 @@ in
             common.ReadWritePaths ++ [ "-${home}/.config/gogcli" ] ++ lib.optional cfg.agent codexHome;
           User = "lucas";
           Environment = "HOME=${home}";
-          # lucas reads this month's totals here without the finance group
-          StateDirectory = "finance-summary";
-          StateDirectoryMode = "0750";
           LoadCredential = [
             "ledger.toml:${budget}"
           ]
