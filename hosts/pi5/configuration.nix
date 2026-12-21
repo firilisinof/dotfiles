@@ -76,6 +76,10 @@
     notify = true;
     apply = true;
     schedule = "20:00 Europe/Paris";
+    tolerance = {
+      EUR = 100;
+      BRL = 100;
+    };
   };
 
   services.fstrim.enable = true;

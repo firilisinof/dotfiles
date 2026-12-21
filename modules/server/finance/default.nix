@@ -88,6 +88,15 @@ in
       default = null;
       description = "Private operator guidance read at runtime by the Finance reviewer.";
     };
+    tolerance = lib.mkOption {
+      type = lib.types.attrsOf lib.types.ints.unsigned;
+      default = { };
+      example = {
+        EUR = 100;
+        BRL = 100;
+      };
+      description = "Largest sheet-minus-bank gap per currency, in minor units, that still counts as reconciled.";
+    };
     backup = lib.mkEnableOption "online backups after the first successful import";
     schedule = lib.mkOption {
       type = lib.types.str;
@@ -122,6 +131,11 @@ in
           account = "${placeholder."finance/google-account"}"
           url_file = "${secrets."finance/sheet-url".path}"
           gog = "/etc/profiles/per-user/lucas/bin/gog"
+          ${lib.optionalString (cfg.tolerance != { }) ''
+            [budget.tolerance]
+            ${lib.concatStrings (
+              lib.mapAttrsToList (currency: amount: "${currency} = ${toString amount}\n") cfg.tolerance
+            )}''}
         '';
       };
       services.restic.backups.b2.sqlite = lib.optionalAttrs cfg.backup {
