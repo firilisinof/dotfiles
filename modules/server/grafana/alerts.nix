@@ -112,6 +112,23 @@ in
             )
           ];
         }
+        {
+          orgId = 1;
+          name = "Google Drive mirror";
+          folder = "pi5";
+          interval = "1m";
+          rules = [
+            (backupRule "drive-mirror-failed" "pi5 Google Drive mirror failed"
+              ''pi5_drive_mirror_last_run_success{job="pi5"} == bool 0''
+              "OK"
+            )
+            # the first copy uploads everything, so allow it two days
+            (backupRule "drive-mirror-overdue" "pi5 Google Drive mirror overdue"
+              ''time() - (pi5_drive_mirror_last_success_timestamp_seconds{job="pi5"} or on(instance) node_textfile_mtime_seconds{job="pi5",file=~".*drive-mirror-start[.]prom"}) - 48 * 3600''
+              "Alerting"
+            )
+          ];
+        }
       ];
     };
   };
