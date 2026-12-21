@@ -12,6 +12,7 @@
       "beeper/tap"
       "dr-kbadawi/ttntfs"
       "saffsanity/sill"
+      "stuible/tap"
     ];
     brews = [
       "beeper/tap/cli"
@@ -41,6 +42,7 @@
       "osu"
       "saffsanity/sill/sill"
       "steam"
+      "stuible/tap/disbar"
       "tailscale-app"
       "visual-studio-code"
       "vlc"
