@@ -33,6 +33,11 @@
     pkgs.rsync
     pkgs.rustup
     pkgs.typst
+    # fonts for Typst documents, which do not see the ones inside MacTeX
+    pkgs.atkinson-hyperlegible-next
+    pkgs.liberation_ttf
+    pkgs.libertine
+    pkgs.tex-gyre.pagella
     pkgs.util-linux
     pkgs.uv
     pkgs.wget
