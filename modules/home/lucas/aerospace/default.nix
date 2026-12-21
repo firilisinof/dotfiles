@@ -141,7 +141,9 @@ in
               test %{app-bundle-id} = com.apple.ActivityMonitor || \
               test %{app-bundle-id} = com.apple.DiskUtility || \
               test %{app-bundle-id} = com.apple.Dictionary || \
-              test %{app-bundle-id} = com.apple.ScreenContinuity"""
+              test %{app-bundle-id} = com.apple.ScreenContinuity || \
+              test %{app-bundle-id} = com.apple.TV || \
+              test %{app-bundle-id} = com.apple.QuickTimePlayerX"""
       run = "layout floating"
     '';
     onChange = ''
