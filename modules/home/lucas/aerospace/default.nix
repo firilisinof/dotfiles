@@ -106,9 +106,7 @@ in
       '') workspaces}
 
       [[on-window-detected]]
-      if = """test %{app-bundle-id} = com.apple.Safari || \
-              test %{app-bundle-id} = com.google.Chrome || \
-              test %{app-bundle-id} = org.mozilla.firefox"""
+      if = "test %{app-bundle-id} = com.google.Chrome"
       run = "move-node-to-workspace 1"
 
       [[on-window-detected]]
