@@ -112,8 +112,16 @@ in
       run = "move-node-to-workspace 1"
 
       [[on-window-detected]]
-      if = "test %{app-bundle-id} = com.mitchellh.ghostty"
+      if = "test %{app-bundle-id} = md.obsidian"
       run = "move-node-to-workspace 2"
+
+      [[on-window-detected]]
+      if = "test %{app-bundle-id} = com.mitchellh.ghostty"
+      run = "move-node-to-workspace 3"
+
+      [[on-window-detected]]
+      if = "test %{app-bundle-id} = com.microsoft.VSCode"
+      run = "move-node-to-workspace 4"
 
       [[on-window-detected]]
       if = """test %{app-bundle-id} = com.anthropic.claudefordesktop || \
@@ -123,7 +131,8 @@ in
 
       [[on-window-detected]]
       if = """test %{app-bundle-id} = com.apple.iCal || \
-              test %{app-bundle-id} = com.apple.mail"""
+              test %{app-bundle-id} = com.apple.mail || \
+              test %{app-bundle-id} = com.todoist.mac.Todoist"""
       run = "move-node-to-workspace 9"
 
       [[on-window-detected]]
@@ -145,6 +154,11 @@ in
               test %{app-bundle-id} = com.apple.TV || \
               test %{app-bundle-id} = com.apple.QuickTimePlayerX"""
       run = "layout floating"
+
+      # every other app, except dialogs, which stay where they open
+      [[on-window-detected]]
+      if = "test-not %{window-layout} = floating"
+      run = "move-node-to-workspace 7"
     '';
     onChange = ''
       if /opt/homebrew/bin/aerospace list-modes --current >/dev/null 2>&1; then
