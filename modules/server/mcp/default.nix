@@ -6,8 +6,8 @@
 }:
 
 # a remote MCP shell, after github.com/stepbrobd/inc/blob/master/modules/nixos/mcp.nix
-# Claude and ChatGPT share one Kanidm client, so one issuer and audience, and
-# one instance serves both.
+# Claude, ChatGPT and Gemini share one Kanidm client, so one issuer and audience, and
+# one instance serves them all.
 # Codex and Claude Code run on the Mac and reach the pi5 over SSH instead.
 let
   user = "lucas";
@@ -32,6 +32,8 @@ let
     "https://chatgpt.com/connector/oauth/v3CDh6TwL2Vi" # shell, the same in both accounts
     "https://chatgpt.com/connector/oauth/IA4D7By2IvVn" # zotero
     "https://chatgpt.com/connector/oauth/X9MteI_nUkV3" # beeper
+    # shown when adding the custom connector in Gemini
+    "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-a21dda35b7e18ed29026e2c0" # shell
   ];
 in
 {
