@@ -13,7 +13,7 @@ in
 {
   imports = [ ./network.nix ];
 
-  users.groups.media = { };
+  users.groups.media.gid = 987;
 
   sops.secrets."qbittorrent/admin-password" = { };
   sops.secrets."qbittorrent/password-hash" = { };

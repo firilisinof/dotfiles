@@ -16,7 +16,6 @@ let
   );
   link = host: "https://${host}" + lib.optionalString (host == "mcp.${domain}") "/mcp";
   serviceNames = {
-    games = "Games";
     cloud = "Files";
     torrents = "Torrents";
     auth = "Identity";
@@ -27,7 +26,6 @@ let
     yt = "YouTube archive";
   };
   favorites = [
-    "games"
     "cloud"
     "torrents"
   ];
