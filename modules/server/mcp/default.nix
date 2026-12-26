@@ -32,8 +32,10 @@ let
     "https://chatgpt.com/connector/oauth/v3CDh6TwL2Vi" # shell, the same in both accounts
     "https://chatgpt.com/connector/oauth/IA4D7By2IvVn" # zotero
     "https://chatgpt.com/connector/oauth/X9MteI_nUkV3" # beeper
-    # shown when adding the custom connector in Gemini
+    # shown when adding each custom connector in Gemini
     "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-a21dda35b7e18ed29026e2c0" # shell
+    "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-1e0803a16b4b646af80acc26" # zotero
+    "https://oauth-redirect.googleusercontent.com/r/user_bound_custom-mcp-917f92b1d3522ce914736c94" # beeper
   ];
 in
 {
