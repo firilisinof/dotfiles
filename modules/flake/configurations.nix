@@ -15,6 +15,13 @@ let
         substituteInPlace src/prompts.rs --replace-fail \
           'Commands can change the system, confirm before each call.' \
           'Run read-only commands without asking. Confirm before a command that changes the system, unless standing instructions already authorize it.'
+        # Gemini fails on the empty event that opens each response, and two separate
+        # settings send it: https://github.com/modelcontextprotocol/rust-sdk/issues/1492
+        substituteInPlace src/main.rs \
+          --replace-fail 'LocalSessionManager::default().into(),' \
+            '{ let mut m = LocalSessionManager::default(); m.session_config.sse_retry = None; m.into() },' \
+          --replace-fail 'StreamableHttpServerConfig::default()' \
+            'StreamableHttpServerConfig::default().with_sse_retry(None)'
       '';
     });
     finance = inputs.finance.packages.${final.stdenv.hostPlatform.system}.default;
